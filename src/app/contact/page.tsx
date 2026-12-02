@@ -1,6 +1,8 @@
 "use client";
 import { useState, useRef } from "react";
+import Image from "next/image";
 import emailjs from "@emailjs/browser";
+import { SEO_CONFIG } from "@/config/seo";
 
 const SERVICE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_c00qc38";
@@ -8,6 +10,51 @@ const TEMPLATE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_9wywbu6";
 const PUBLIC_KEY =
   process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "3NscLatFm5Wsdzb6m";
+
+const SERVICE_OPTIONS = [
+  "Wedding",
+  "Elopement / Courthouse",
+  "Engagement",
+  "Graduation",
+  "Portraits",
+  "Headshots / Branding",
+  "Family / Couples",
+  "Concert / Event",
+  "Other",
+];
+
+// Underline-only inputs: quiet at rest, clear focus state for keyboard users.
+const inputClass =
+  "w-full rounded-none border-b border-neutral-300 bg-transparent px-0 py-3 text-base text-neutral-900 placeholder:text-neutral-500 transition focus:border-neutral-900 focus:shadow-[0_1px_0_0_#171717] focus:outline-none";
+
+function Field({
+  id,
+  label,
+  required,
+  children,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col">
+      <label
+        htmlFor={id}
+        className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-600"
+      >
+        {label}
+        {required && (
+          <span className="ml-1" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+      {children}
+    </div>
+  );
+}
 
 export default function ContactPage() {
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -18,7 +65,7 @@ export default function ContactPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formRef.current) return;
+    if (!formRef.current || status === "sending") return;
     setStatus("sending");
     setErrorMsg("");
     try {
@@ -29,279 +76,164 @@ export default function ContactPage() {
         PUBLIC_KEY,
       );
       setStatus("sent");
+      formRef.current.reset();
     } catch (err: unknown) {
       setStatus("error");
       setErrorMsg(
-        (err as { text?: string })?.text || "Something went wrong. Please try again."
+        (err as { text?: string })?.text ||
+          "Something went wrong. Please try again.",
       );
     }
   };
 
   return (
-    <main className="min-h-screen bg-white text-neutral-900 flex flex-col">
-      {/* Hero / Intro */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.07] mix-blend-multiply"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 35%,#000 0%,transparent 60%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "repeating-linear-gradient(45deg,rgba(0,0,0,0.045)_0_14px,transparent_14px_28px)",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-20 py-28 md:py-40 flex flex-col gap-10">
-          <div className="max-w-3xl" data-aos="fade-up">
-            <p className="text-xs tracking-[0.28em] uppercase text-neutral-400 font-medium">
-              Get In Touch
-            </p>
-            <h1 className="mt-5 font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
-              Let’s build something timeless.
-            </h1>
-            <p className="mt-6 text-neutral-500 text-base md:text-lg leading-relaxed max-w-xl">
-              Share a bit about your day, session vision, or project scope. I
-              personally reply to every inquiry—usually within 24 hours.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-6 text-sm text-neutral-500">
-              <div className="flex items-center gap-3 group">
-                <span className="h-10 w-10 rounded-full bg-neutral-900 text-white flex items-center justify-center text-xs font-semibold">
-                  TX
-                </span>
-                <span className="group-hover:text-neutral-800 transition-colors">
-                  West Texas • Lubbock • Midland • Available Worldwide
-                </span>
-              </div>
-              <div className="flex items-center gap-3 group">
-                <span className="h-10 w-10 rounded-full bg-neutral-900 text-white flex items-center justify-center text-xs font-semibold">
-                  24h
-                </span>
-                <span className="group-hover:text-neutral-800 transition-colors">
-                  Average response time
-                </span>
-              </div>
-            </div>
+    <div className="bg-white text-neutral-900">
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-12 md:px-12 md:py-20 lg:grid-cols-2 lg:gap-20 lg:px-20">
+        <div className="lg:sticky lg:top-12 lg:self-start">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl lg:aspect-[4/5]">
+            <Image
+              src="/optimized/contact/bride-groom-patio-twirl.jpg"
+              alt="Groom twirling his laughing bride on a stone patio under string lights, photographed by Shutter Unit"
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 92vw"
+              className="object-cover object-[57%_50%]"
+            />
           </div>
         </div>
-      </section>
 
-      {/* Form + Sidebar */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20 grid lg:grid-cols-12 gap-16">
-          {/* Form */}
-          <div className="lg:col-span-7" data-aos="fade-up" data-aos-delay="50">
-            <div className="mb-10">
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
-                Inquiry Form
-              </h2>
-              <p className="mt-3 text-neutral-500 text-sm md:text-base max-w-lg">
-                Provide as much detail as you’d like—date, location, style
-                references, timeline, creative goals.
-              </p>
-            </div>
-            <form
-              ref={formRef}
-              onSubmit={onSubmit}
-              className="space-y-7 relative"
-            >
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                    Name
-                  </label>
-                  <input
-                    name="user_name"
-                    required
-                    placeholder="Your full name"
-                    className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="user_email"
-                    required
-                    placeholder="you@example.com"
-                    className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
-                  />
-                </div>
-              </div>
-              {/* New phone number field */}
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                  Phone Number
-                </label>
+        <div className="lg:py-4">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">
+            Let’s build something timeless.
+          </h1>
+          <p className="mt-5 max-w-md leading-7 text-neutral-600">
+            Tell me about your day or session. I reply to every inquiry,
+            usually within 24 hours.
+          </p>
+
+          <form
+            ref={formRef}
+            onSubmit={onSubmit}
+            className="mt-12 space-y-9"
+            aria-describedby="form-status"
+          >
+            <div className="grid gap-9 md:grid-cols-2">
+              <Field id="user_name" label="Name" required>
                 <input
+                  id="user_name"
+                  name="user_name"
+                  required
+                  autoComplete="name"
+                  className={inputClass}
+                />
+              </Field>
+              <Field id="user_email" label="Email" required>
+                <input
+                  id="user_email"
+                  type="email"
+                  name="user_email"
+                  required
+                  autoComplete="email"
+                  className={inputClass}
+                />
+              </Field>
+              <Field id="user_phone" label="Phone" required>
+                <input
+                  id="user_phone"
                   type="tel"
                   name="user_phone"
                   required
-                  placeholder="(123) 456-7890"
-                  className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
+                  autoComplete="tel"
+                  className={inputClass}
                 />
-              </div>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                    Date (if set)
-                  </label>
-                  <input
-                    type="text"
-                    name="event_date"
-                    placeholder="MM / DD / YYYY"
-                    className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                    Location
-                  </label>
-                  <input
-                    type="text"
-                    name="location"
-                    placeholder="City, Venue, or Region"
-                    className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
-                  />
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                  Service Type
-                </label>
+              </Field>
+              <Field id="service_type" label="Session">
                 <select
+                  id="service_type"
                   name="service_type"
-                  className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm"
+                  defaultValue="Wedding"
+                  className={inputClass}
                 >
-                  <option value="Wedding">Wedding</option>
-                  <option value="Portraits">Portraits</option>
-                  <option value="Brand / Editorial">Brand / Editorial</option>
-                  <option value="Graduation">Graduation</option>
-                  <option value="Concert / Event">Concert / Event</option>
-                  <option value="Other">Other</option>
+                  {SERVICE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
                 </select>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold tracking-wide uppercase text-neutral-500">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  required
-                  rows={6}
-                  placeholder="Tell me about your story, vision, timeline, vibe, priorities..."
-                  className="rounded-md bg-neutral-50 border border-neutral-200 focus:border-neutral-400 focus:ring-0 px-4 py-3 text-sm resize-none"
+              </Field>
+              <Field id="event_date" label="Date">
+                <input
+                  id="event_date"
+                  type="date"
+                  name="event_date"
+                  className={inputClass}
                 />
-              </div>
-              <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="group relative inline-flex items-center gap-2 rounded-full bg-neutral-900 px-8 py-3 text-sm font-semibold text-white shadow-sm shadow-black/10 ring-1 ring-black/5 transition hover:shadow-lg hover:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-neutral-300 disabled:opacity-60"
-                >
-                  <span className="tracking-tight">
-                    {status === "sending"
-                      ? "Sending..."
-                      : status === "sent"
-                        ? "Sent ✓"
-                        : "Send Inquiry"}
-                  </span>
-                  <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_70%)]" />
-                </button>
-                {status === "error" && (
-                  <span className="text-xs text-red-500 font-medium">
-                    {errorMsg}
-                  </span>
-                )}
-                {status === "sent" && (
-                  <span className="text-xs text-emerald-600 font-medium">
-                    Thanks! I received your message.
-                  </span>
-                )}
-              </div>
-            </form>
-            <p className="mt-8 text-[11px] tracking-wide text-neutral-400 max-w-sm"></p>
-          </div>
-          {/* Sidebar / Details */}
-          <div
-            className="lg:col-span-5 flex flex-col gap-14"
-            data-aos="fade-up"
-            data-aos-delay="120"
-          >
-            <div className="relative p-8 rounded-3xl border border-neutral-200 bg-white shadow-sm">
-              <h3 className="text-lg font-semibold tracking-tight mb-4">
-                A Seamless Experience
-              </h3>
-              <ul className="space-y-4 text-sm text-neutral-600 leading-relaxed">
-                <li>
-                  <strong className="font-medium text-neutral-800">
-                    Timeline guidance:
-                  </strong>{" "}
-                  I’ll help structure coverage + light windows.
-                </li>
-                <li>
-                  <strong className="font-medium text-neutral-800">
-                    Hybrid capture:
-                  </strong>{" "}
-                  Digital & film available on request.
-                </li>
-                <li>
-                  <strong className="font-medium text-neutral-800">
-                    Secure delivery:
-                  </strong>{" "}
-                  Cloud gallery + archival recommendations.
-                </li>
-                <li>
-                  <strong className="font-medium text-neutral-800">
-                    Print options:
-                  </strong>{" "}
-                  Museum-grade albums & framed fine art.
-                </li>
-              </ul>
-              <div
-                className="absolute -inset-px rounded-3xl pointer-events-none [mask:linear-gradient(white,transparent)]"
-                style={{
-                  background:
-                    "radial-gradient(circle_at_20%_15%,rgba(0,0,0,0.06),transparent 60%)",
-                }}
+              </Field>
+              <Field id="location" label="Location">
+                <input
+                  id="location"
+                  type="text"
+                  name="location"
+                  placeholder="City or venue"
+                  className={inputClass}
+                />
+              </Field>
+            </div>
+
+            <Field id="message" label="Message" required>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={4}
+                className={`${inputClass} resize-y`}
               />
-            </div>
-            <div className="relative p-8 rounded-3xl border border-neutral-200 bg-gradient-to-br from-neutral-50 to-white shadow-sm overflow-hidden">
-              <h3 className="text-lg font-semibold tracking-tight mb-4">
-                Direct Contact
-              </h3>
-              <div className="space-y-3 text-sm text-neutral-600">
-                <p>
-                  Email:{""}
-                  <a
-                    href="mailto:shutterunit@gmail.com"
-                    className="underline decoration-neutral-300 hover:decoration-neutral-800"
-                  >
-                    shutterunit@gmail.com
-                  </a>
-                </p>
-                <p>
-                  Instagram:{" "}
-                  <a
-                    href="https://instagram.com/shutterunit/"
-                    target="_blank"
-                    className="underline decoration-neutral-300 hover:decoration-neutral-800"
-                  >
-                    @shutterunit
-                  </a>
-                </p>
-                <p></p>
+            </Field>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="inline-flex items-center justify-center rounded-full bg-neutral-900 px-10 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
+              >
+                {status === "sending" ? "Sending…" : "Send inquiry"}
+              </button>
+              <div id="form-status" role="status" aria-live="polite">
+                {status === "sent" && (
+                  <p className="text-sm font-medium text-emerald-700">
+                    Thank you. Your message was sent.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-sm font-medium text-red-700">
+                    {errorMsg}
+                  </p>
+                )}
               </div>
-              <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-neutral-200/40 blur-3xl" />
             </div>
-          </div>
+          </form>
+
+          <p className="mt-16 border-t border-neutral-200 pt-6 text-sm text-neutral-600">
+            Or reach out directly:{" "}
+            <a
+              href={`mailto:${SEO_CONFIG.email}`}
+              className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900"
+            >
+              {SEO_CONFIG.email}
+            </a>
+            {" · "}
+            <a
+              href={SEO_CONFIG.socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900"
+            >
+              Instagram
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
