@@ -64,7 +64,7 @@ const Navbar = () => {
           <div className="relative w-[220px] md:w-[520px] h-auto aspect-[3/1]">
             <Image
               src="/unit.png"
-              alt="Logo"
+              alt="Shutter Unit Photography, Lubbock Texas"
               fill
               className="object-contain"
               priority

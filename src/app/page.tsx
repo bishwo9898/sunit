@@ -8,14 +8,15 @@ import CTABlock from "@/app/components/cta-block";
 import StickyBook from "@/app/components/sticky-book";
 import MasonryGallery from "@/app/components/masonry-gallery";
 import WeddingFilm from "@/app/components/wedding-film";
+import LocalIntro from "@/app/components/local-intro";
 import { SEO_CONFIG } from "@/config/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "West Texas Wedding & Portrait Photographer",
+  title: { absolute: "Lubbock, TX Photographer | Weddings & Portraits | Shutter Unit" },
   description:
-    "Cinematic wedding, portrait, branding, and editorial photography serving Lubbock, Midland, Odessa, and celebrations across Texas.",
+    "Lubbock, Texas photographer for weddings, engagements, Texas Tech graduation photos, portraits, and headshots. Cinematic, honest images across West Texas.",
   keywords: [
     "photographer",
     "marriage photography",
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
     "destination wedding photographer",
   ],
   openGraph: {
-    title: "Shutter Unit | Professional Photographer Across Texas",
+    title: "Shutter Unit | Lubbock, Texas Photographer",
     description:
-      "Timeless, cinematic photography for weddings, portraits & branding",
+      "Cinematic wedding, portrait, graduation, and headshot photography in Lubbock and across Texas.",
     url: SEO_CONFIG.baseUrl,
     type: "website",
     images: [
@@ -45,9 +46,9 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    title: "Shutter Unit | Professional Photographer Across Texas",
+    title: "Shutter Unit | Lubbock, Texas Photographer",
     description:
-      "Timeless, cinematic photography for weddings, portraits & branding",
+      "Cinematic wedding, portrait, graduation, and headshot photography in Lubbock and across Texas.",
     card: "summary_large_image",
     images: [`${SEO_CONFIG.baseUrl}/optimized/hero/hero1.jpg`],
   },
@@ -147,6 +148,7 @@ export default function HomePage() {
         </div>
       </section> */}
 
+      <LocalIntro />
       <div data-aos="fade-up" data-aos-delay="200">
         <Process />
       </div>

@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { SEO_CONFIG } from "@/config/seo";
+import { SEO_CONFIG, SERVICE_PAGES } from "@/config/seo";
 
 const serviceLinks = [
   { href: "/weddings", label: "Wedding portfolio" },
   { href: "/portraits", label: "Portrait portfolio" },
-  { href: "/lubbock-wedding-photographer", label: "Lubbock weddings" },
-  { href: "/lubbock-engagement-photographer", label: "Lubbock engagements" },
-  { href: "/lubbock-graduation-photographer", label: "Lubbock graduation" },
-  { href: "/lubbock-portrait-photographer", label: "Lubbock portraits" },
+  ...SERVICE_PAGES.map(({ href, label }) => ({ href, label })),
 ];
 
 export default function Footer() {
@@ -19,8 +16,9 @@ export default function Footer() {
             Shutter Unit
           </p>
           <p className="mt-3 max-w-sm text-sm leading-6 text-neutral-400">
-            Cinematic wedding and portrait photography by Fortunes Efe,
-            serving Lubbock, Midland, Odessa, and stories across Texas.
+            Lubbock, Texas photographer Fortunes Efe. Wedding, engagement,
+            graduation, portrait, and headshot photography across the South
+            Plains, Midland–Odessa, and all of Texas.
           </p>
         </div>
         <nav aria-label="Photography services">

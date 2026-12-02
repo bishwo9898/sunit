@@ -3,7 +3,7 @@ import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
-import { SEO_CONFIG } from "@/config/seo";
+import { SEO_CONFIG, SERVICE_PAGES } from "@/config/seo";
 import { Analytics } from "@vercel/analytics/next";
 
 // Font pairing: Playfair Display for high-impact headings, Plus Jakarta Sans for UI & body
@@ -26,24 +26,21 @@ const defaultDesc = SEO_CONFIG.description;
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: `${siteName} | West Texas Wedding & Portrait Photographer`,
+    default: `${siteName} | Lubbock, Texas Photographer`,
     template: `%s | ${siteName}`,
   },
   description: defaultDesc,
   applicationName: siteName,
+  // Note: Google ignores the keywords meta tag; rankings come from visible
+  // page content, titles, links, and the Google Business Profile.
   keywords: [
-    "Midland Texas photographer",
-    "Texas wedding photographer",
-    "Midland portraits",
-    "Shutter Unit",
-    "editorial wedding photography",
-    "documentary wedding photographer",
+    "Lubbock photographer",
+    "Lubbock wedding photographer",
+    "Texas Tech graduation photographer",
+    "Lubbock portrait photographer",
     "West Texas photographer",
-    "personal branding photographer",
-    "engagement photos Midland",
-    "portrait photographer texas",
-    "photographer texas",
-    "wedding photography texas",
+    "Texas wedding photographer",
+    "Shutter Unit",
   ],
   authors: [{ name: "Shutter Unit" }],
   creator: "Shutter Unit",
@@ -52,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     url: baseUrl,
     siteName,
-    title: `${siteName} | West Texas Wedding & Portrait Photographer`,
+    title: `${siteName} | Lubbock, Texas Photographer`,
     description: defaultDesc,
     locale: "en_US",
     images: [
@@ -67,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@shutterunit", // update if a real handle exists
-    title: `${siteName} | West Texas Wedding & Portrait Photographer`,
+    title: `${siteName} | Lubbock, Texas Photographer`,
     description: defaultDesc,
     images: [
       {
@@ -128,9 +125,22 @@ export default function RootLayout({
         logo: `${baseUrl}/favicon.ico`,
         description: defaultDesc,
         email: SEO_CONFIG.email,
+        ...(SEO_CONFIG.phone ? { telephone: SEO_CONFIG.phone } : {}),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: SEO_CONFIG.location.city,
+          addressRegion: SEO_CONFIG.location.stateCode,
+          addressCountry: SEO_CONFIG.location.countryCode,
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: SEO_CONFIG.location.latitude,
+          longitude: SEO_CONFIG.location.longitude,
+        },
         areaServed: SEO_CONFIG.serviceAreas.map((name) => ({
-          "@type":
-            name === "Texas" || name === "West Texas" ? "AdministrativeArea" : "City",
+          "@type": ["Texas", "West Texas", "South Plains"].includes(name)
+            ? "AdministrativeArea"
+            : "City",
           name,
         })),
         founder: { "@id": `${baseUrl}/about#fortunes-efe` },
@@ -142,22 +152,14 @@ export default function RootLayout({
           "@type": "OfferCatalog",
           name: "Photography services",
           itemListElement: [
-            {
+            ...SERVICE_PAGES.map((page) => ({
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Wedding Photography",
-                url: `${baseUrl}/weddings`,
+                name: page.label,
+                url: `${baseUrl}${page.href}`,
               },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Portrait Photography",
-                url: `${baseUrl}/portraits`,
-              },
-            },
+            })),
           ],
         },
       },
@@ -166,6 +168,11 @@ export default function RootLayout({
         "@id": `${baseUrl}/about#fortunes-efe`,
         name: "Fortunes Efe",
         jobTitle: "Photographer",
+        homeLocation: {
+          "@type": "City",
+          name: "Lubbock",
+          containedInPlace: { "@type": "State", name: "Texas" },
+        },
         url: `${baseUrl}/about`,
         worksFor: { "@id": `${baseUrl}/#business` },
         knowsAbout: [
@@ -173,6 +180,8 @@ export default function RootLayout({
           "Portrait photography",
           "Editorial photography",
           "Skin tone care in photography",
+          "Graduation photography",
+          "Headshot photography",
         ],
       },
     ],

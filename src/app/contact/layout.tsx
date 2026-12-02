@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact & Book a West Texas Photographer",
+  title: "Contact & Book a Lubbock, Texas Photographer",
   description:
-    "Get in touch with photographer in Texas. Book your wedding, portrait, or editorial session. Fast response times, available across Midland, Odessa, Lubbock & Texas.",
+    "Book a Lubbock, Texas photographer for your wedding, engagement, graduation, portrait, or headshot session. Serving the South Plains, Midland–Odessa, and Texas.",
   keywords: [
     "contact photographer",
     "book photographer",

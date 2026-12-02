@@ -11,9 +11,9 @@ import { SEO_CONFIG } from "@/config/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "West Texas Wedding Photographer | Documentary & Editorial",
+  title: "Wedding Photography Portfolio | Lubbock & West Texas",
   description:
-    "Timeless wedding photography with documentary honesty and editorial finesse. Serving Midland, Odessa, Lubbock & across Texas. Cinematic style, natural color.",
+    "Wedding photography portfolio from a Lubbock, Texas photographer. Documentary moments, editorial portraits, and natural color across West Texas and all of Texas.",
   keywords: [
     "wedding photographer",
     "wedding photography texas",
@@ -83,7 +83,7 @@ export default async function WeddingsPage() {
             >
               <Image
                 src={s.src}
-                alt={s.alt || s.tags?.join(", ") || "Wedding hero"}
+                alt={s.alt || s.tags?.join(", ") || "Wedding photography by Shutter Unit, Lubbock, Texas"}
                 fill
                 priority={i === 0}
                 sizes="100vw"

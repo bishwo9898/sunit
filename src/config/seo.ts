@@ -6,26 +6,39 @@ export const SEO_CONFIG = {
   businessName: "Shutter Unit",
   baseUrl: "https://www.shutterunit.com",
   description:
-    "Cinematic wedding and portrait photography by Fortunes Efe. Based in West Texas and serving Midland, Lubbock, Odessa, and celebrations across Texas.",
+    "Lubbock, Texas photographer Fortunes Efe creates cinematic wedding, engagement, graduation, portrait, and headshot photography across the South Plains, West Texas, and Texas.",
 
-  // Location Information
+  // Location Information — the real operating base. Keep this identical to the
+  // Google Business Profile so name/location signals stay consistent.
   location: {
-    city: "Midland",
+    city: "Lubbock",
     state: "Texas",
     country: "United States",
     countryCode: "US",
     stateCode: "TX",
-    // Approximate coordinates for Midland, Texas
-    latitude: "31.9973",
-    longitude: "-102.0779",
+    // City-level coordinates for Lubbock, Texas (not a street address)
+    latitude: "33.5779",
+    longitude: "-101.8552",
   },
 
-  // Service Areas (West Texas focus)
+  // Service Areas — places actually served, within ~2 hours of Lubbock plus
+  // statewide travel. Do not add cities that are not genuinely served.
   serviceAreas: [
-    "Midland",
     "Lubbock",
-    "Odessa",
+    "Wolfforth",
+    "Shallowater",
+    "Idalou",
+    "Slaton",
+    "Ransom Canyon",
+    "Levelland",
+    "Plainview",
+    "Brownfield",
+    "Snyder",
     "Big Spring",
+    "Midland",
+    "Odessa",
+    "Amarillo",
+    "South Plains",
     "West Texas",
     "Texas",
   ],
@@ -207,3 +220,23 @@ export function getServiceSchema() {
     })),
   }));
 }
+
+// Location / service landing pages. Single source of truth for the sitemap,
+// footer, and homepage links so a new page is never orphaned.
+// Only list services that are genuinely offered.
+export const SERVICE_PAGES: Array<{
+  href: string;
+  label: string;
+  priority: number;
+}> = [
+  { href: "/lubbock-wedding-photographer", label: "Lubbock wedding photographer", priority: 0.9 },
+  { href: "/lubbock-engagement-photographer", label: "Lubbock engagement photos", priority: 0.8 },
+  { href: "/lubbock-elopement-photographer", label: "Lubbock elopements & courthouse weddings", priority: 0.8 },
+  { href: "/lubbock-graduation-photographer", label: "Texas Tech & Lubbock graduation photos", priority: 0.8 },
+  { href: "/lubbock-portrait-photographer", label: "Lubbock portrait photographer", priority: 0.8 },
+  { href: "/lubbock-headshot-photographer", label: "Lubbock headshots & branding", priority: 0.8 },
+  { href: "/lubbock-family-photographer", label: "Lubbock family & couples photos", priority: 0.8 },
+  { href: "/lubbock-event-photographer", label: "Lubbock event & concert photography", priority: 0.7 },
+  { href: "/midland-odessa-photographer", label: "Midland & Odessa photographer", priority: 0.8 },
+  { href: "/texas-wedding-photographer", label: "Texas wedding photographer", priority: 0.8 },
+];

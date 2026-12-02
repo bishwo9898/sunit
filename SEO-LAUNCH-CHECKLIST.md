@@ -13,6 +13,12 @@ changes are deployed to Vercel.
   - `https://www.shutterunit.com/lubbock-engagement-photographer`
   - `https://www.shutterunit.com/lubbock-graduation-photographer`
   - `https://www.shutterunit.com/lubbock-portrait-photographer`
+  - `https://www.shutterunit.com/lubbock-headshot-photographer`
+  - `https://www.shutterunit.com/lubbock-family-photographer`
+  - `https://www.shutterunit.com/lubbock-elopement-photographer`
+  - `https://www.shutterunit.com/lubbock-event-photographer`
+  - `https://www.shutterunit.com/midland-odessa-photographer`
+  - `https://www.shutterunit.com/texas-wedding-photographer`
 - Do not add a Google verification placeholder. If Search Console gives you an
   HTML tag, copy only its verification token into a Vercel environment variable
   named `GOOGLE_SITE_VERIFICATION`, then redeploy.
@@ -21,7 +27,7 @@ changes are deployed to Vercel.
 
 1. Add or open the Domain property for `shutterunit.com`.
 2. In **Sitemaps**, submit `https://www.shutterunit.com/sitemap.xml`.
-3. Use **URL inspection** on the homepage and each of the four Lubbock pages.
+3. Use **URL inspection** on the homepage and each service/location page.
 4. Choose **Test live URL**. If the result says the URL is available to Google,
    choose **Request indexing**.
 5. Check **Page indexing** weekly. Investigate errors, but do not repeatedly
@@ -37,9 +43,9 @@ Official help:
 
 ## 3. Google Business Profile
 
-The website currently describes Fortunes as based in Lubbock while existing
-search results and older website copy also associate Shutter Unit with Midland.
-Decide the true operating base and make it consistent everywhere.
+The website now uses Lubbock, TX as the operating base everywhere (copy,
+schema, and coordinates). Make the Google Business Profile, Instagram bio, and
+every directory listing say the same thing. Midland/Odessa are service areas.
 
 - Use exactly one real-world business name: **Shutter Unit** or **Shutter Unit
   Photography**, whichever is used consistently in client-facing materials.

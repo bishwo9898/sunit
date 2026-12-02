@@ -17,7 +17,20 @@ export type LocalServicePageContent = {
   locations: string[];
   faqs: Array<{ question: string; answer: string }>;
   related: Array<{ href: string; label: string }>;
+  /** Places used for schema areaServed. Defaults to Lubbock, Texas. */
+  areaServed?: Array<{ name: string; type?: "City" | "AdministrativeArea" }>;
+  /** Copy for the dark "service area" band. Defaults to Lubbock wording. */
+  areaEyebrow?: string;
+  areaHeading?: string;
+  areaBody?: string;
+  /** Heading of the FAQ section. */
+  faqTitle?: string;
 };
+
+const DEFAULT_AREA: NonNullable<LocalServicePageContent["areaServed"]> = [
+  { name: "Lubbock", type: "City" },
+  { name: "South Plains", type: "AdministrativeArea" },
+];
 
 export default function LocalServicePage({
   content,
@@ -36,11 +49,11 @@ export default function LocalServicePage({
         description: content.introduction.join(" "),
         serviceType: content.eyebrow,
         provider: { "@id": `${SEO_CONFIG.baseUrl}/#business` },
-        areaServed: {
-          "@type": "City",
-          name: "Lubbock",
+        areaServed: (content.areaServed ?? DEFAULT_AREA).map((area) => ({
+          "@type": area.type ?? "City",
+          name: area.name,
           containedInPlace: { "@type": "State", name: "Texas" },
-        },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -176,18 +189,17 @@ export default function LocalServicePage({
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400">
-              Serving Lubbock and nearby
+              {content.areaEyebrow ?? "Serving Lubbock and nearby"}
             </p>
             <h2 className="mt-4 max-w-xl font-display text-4xl font-semibold">
-              Familiar with West Texas light, weather, and wide-open space.
+              {content.areaHeading ??
+                "Familiar with West Texas light, weather, and wide-open space."}
             </h2>
           </div>
           <div>
             <p className="leading-8 text-neutral-300">
-              Sessions are available throughout Lubbock and the South Plains,
-              with travel across West Texas. Final locations are selected for
-              the right light, access, visual character, and fit for your
-              story—not simply because a spot is popular.
+              {content.areaBody ??
+                "Sessions are available throughout Lubbock and the South Plains, with travel across West Texas. Final locations are selected for the right light, access, visual character, and fit for your story—not simply because a spot is popular."}
             </p>
             <ul className="mt-7 flex flex-wrap gap-3">
               {content.locations.map((location) => (
@@ -209,7 +221,7 @@ export default function LocalServicePage({
             Questions
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold md:text-5xl">
-            Lubbock photography FAQ
+            {content.faqTitle ?? "Lubbock photography FAQ"}
           </h2>
           <div className="mt-10 divide-y divide-neutral-200 border-y border-neutral-200">
             {content.faqs.map((faq) => (
@@ -241,7 +253,7 @@ export default function LocalServicePage({
           Start your inquiry
         </Link>
         <nav
-          aria-label="Related Lubbock photography services"
+          aria-label="Related photography services"
           className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"
         >
           {content.related.map((link) => (

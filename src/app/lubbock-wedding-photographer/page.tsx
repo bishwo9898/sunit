@@ -81,8 +81,12 @@ const content: LocalServicePageContent = {
       label: "Lubbock engagement photography",
     },
     {
-      href: "/lubbock-portrait-photographer",
-      label: "Lubbock portrait photography",
+      href: "/lubbock-elopement-photographer",
+      label: "Lubbock elopements",
+    },
+    {
+      href: "/texas-wedding-photographer",
+      label: "Texas wedding photographer",
     },
   ],
 };

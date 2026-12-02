@@ -10,9 +10,9 @@ import { SEO_CONFIG } from "@/config/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "West Texas Portrait Photographer | Editorial & Honest",
+  title: "Portrait Photography Portfolio | Lubbock, Texas",
   description:
-    "Editorial and honest portrait photography for individuals, creatives, couples & families. Headshots, personal branding & lifestyle. Serving Midland, Odessa, Lubbock & Texas.",
+    "Editorial portrait photography in Lubbock, TX for individuals, creatives, couples, graduates, and families. Headshots and personal branding across West Texas.",
   keywords: [
     "portrait photographer",
     "portrait photography texas",
@@ -84,7 +84,7 @@ export default async function PortraitsPage() {
             >
               <Image
                 src={s.src}
-                alt={s.alt || s.tags?.join(", ") || "Portrait hero"}
+                alt={s.alt || s.tags?.join(", ") || "Portrait photography by Shutter Unit, Lubbock, Texas"}
                 fill
                 priority={i === 0}
                 sizes="100vw"

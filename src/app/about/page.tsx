@@ -18,7 +18,7 @@ const bodyFont = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "About Fortunes Efe | West Texas Photographer",
+  title: "About Fortunes Efe | Lubbock, Texas Photographer",
   description:
     "Meet Fortunes Efe, a Nigerian photographer based in Lubbock, Texas, specializing in editorial wedding and portrait photography with intentional skin-tone care.",
   alternates: {
@@ -119,7 +119,7 @@ export default function AboutPage() {
             >
               <Image
                 src="/optimized/weddings/eunice-four.jpg"
-                alt="Wedding moment"
+                alt="Candid wedding moment photographed by Fortunes Efe"
                 fill
                 className="object-cover"
               />
@@ -138,7 +138,7 @@ export default function AboutPage() {
             >
               <Image
                 src="/optimized/portraits/golden-1.jpg"
-                alt="Radiant skin tone portrait"
+                alt="Portrait showing careful skin-tone editing by Shutter Unit"
                 fill
                 className="object-cover opacity-90"
               />

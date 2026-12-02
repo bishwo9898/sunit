@@ -12,6 +12,16 @@ export type MasonryImage = {
   featured?: boolean;
 };
 
+// Descriptive fallback when an image has no alt text of its own.
+// Real per-image alt text (set in Cloudinary context) is always better.
+function fallbackAlt(category?: string) {
+  if (category === "weddings")
+    return "Wedding photography by Shutter Unit, Lubbock, Texas wedding photographer";
+  if (category === "portraits")
+    return "Portrait photography by Shutter Unit, Lubbock, Texas portrait photographer";
+  return "Photography by Shutter Unit, Lubbock, Texas photographer";
+}
+
 type MasonryGalleryProps = {
   category?: string | string[];
   max?: number;
@@ -218,7 +228,7 @@ export default function MasonryGallery({
                 >
                   <Image
                     src={img.src}
-                    alt={img.alt || "Gallery image"}
+                    alt={img.alt || fallbackAlt(img.category)}
                     width={(img.width || 1600) * 1.5} // increased resolution
                     height={(img.height || 1200) * 1.5}
                     sizes="100vw"
@@ -269,7 +279,7 @@ export default function MasonryGallery({
               <div className="flex items-center justify-center">
                 <img
                   src={items[open].src}
-                  alt={items[open].alt || "Gallery image"}
+                  alt={items[open].alt || fallbackAlt(items[open].category)}
                   className={`max-h-[82vh] w-auto max-w-[92vw] object-contain transition duration-500 ease-out ${lightboxVariant === "clean"
                       ? "shadow-xl shadow-black/10 rounded-lg animate-[fadeScale_.6s_ease]"
                       : "animate-[fadeIn_.5s_ease]"
