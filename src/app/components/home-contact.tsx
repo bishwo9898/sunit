@@ -20,7 +20,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[15px] font-light text-white">
         {label}
         {required && (
@@ -85,7 +85,7 @@ export default function HomeContact() {
           ref={formRef}
           onSubmit={onSubmit}
           aria-describedby="home-form-status"
-          className="space-y-8 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-center"
+          className="space-y-10 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-center"
         >
           <Field id="home_user_name" label="Name" required>
             <input
@@ -97,7 +97,7 @@ export default function HomeContact() {
             />
           </Field>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
             <Field id="home_user_email" label="Email" required>
               <input
                 id="home_user_email"
@@ -120,12 +120,14 @@ export default function HomeContact() {
             </Field>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
             <Field id="home_event_date" label="Date">
               <input
                 id="home_event_date"
-                type="date"
+                type="text"
                 name="event_date"
+                placeholder="MM / DD / YYYY"
+                autoComplete="off"
                 className={inputClass}
               />
             </Field>

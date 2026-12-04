@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 import { SEO_CONFIG } from "@/config/seo";
-import { SERVICE_OPTIONS, useInquiryForm } from "../components/use-inquiry-form";
+import {
+  SERVICE_OPTIONS,
+  useInquiryForm,
+} from "../components/use-inquiry-form";
 
 // Underline-only inputs: quiet at rest, clear focus state for keyboard users.
 const inputClass =
@@ -19,7 +22,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
         className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-600"
@@ -60,17 +63,17 @@ export default function ContactPage() {
             Let’s build something timeless.
           </h1>
           <p className="mt-5 max-w-md leading-7 text-neutral-600">
-            Tell me about your day or session. I reply to every inquiry,
-            usually within 24 hours.
+            Tell me about your day or session. I reply to every inquiry, usually
+            within 24 hours.
           </p>
 
           <form
             ref={formRef}
             onSubmit={onSubmit}
-            className="mt-12 space-y-9"
+            className="mt-12 space-y-12"
             aria-describedby="form-status"
           >
-            <div className="grid gap-9 md:grid-cols-2">
+            <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
               <Field id="user_name" label="Name" required>
                 <input
                   id="user_name"
@@ -117,12 +120,17 @@ export default function ContactPage() {
               <Field id="event_date" label="Event date">
                 <input
                   id="event_date"
-                  type="date"
+                  type="text"
                   name="event_date"
+                  placeholder="MM / DD / YYYY"
+                  autoComplete="off"
                   className={inputClass}
                 />
               </Field>
-              <Field id="videography_interest" label="Interested in videography?">
+              <Field
+                id="videography_interest"
+                label="Interested in videography?"
+              >
                 <select
                   id="videography_interest"
                   name="videography_interest"
@@ -132,7 +140,9 @@ export default function ContactPage() {
                   <option value="">Select</option>
                   <option value="Yes">Yes</option>
                   <option value="No">No</option>
-                  <option value="Maybe, tell me more">Maybe, tell me more</option>
+                  <option value="Maybe, tell me more">
+                    Maybe, tell me more
+                  </option>
                 </select>
               </Field>
               <Field id="wedding_venue" label="Wedding venue">
@@ -148,7 +158,7 @@ export default function ContactPage() {
                   id="location"
                   type="text"
                   name="location"
-                  placeholder="Lubbock, TX"
+                  placeholder=""
                   autoComplete="address-level2"
                   className={inputClass}
                 />
@@ -167,7 +177,7 @@ export default function ContactPage() {
                   id="social_handle"
                   type="text"
                   name="social_handle"
-                  placeholder="@yourhandle"
+                  placeholder=""
                   className={inputClass}
                 />
               </Field>
@@ -198,9 +208,7 @@ export default function ContactPage() {
                   </p>
                 )}
                 {status === "error" && (
-                  <p className="text-sm font-medium text-red-700">
-                    {errorMsg}
-                  </p>
+                  <p className="text-sm font-medium text-red-700">{errorMsg}</p>
                 )}
               </div>
             </div>
