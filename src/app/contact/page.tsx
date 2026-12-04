@@ -62,10 +62,21 @@ export default function ContactPage() {
           <h1 className="font-display text-4xl font-semibold leading-[1.05] md:text-5xl">
             Let’s build something timeless.
           </h1>
-          <p className="mt-5 max-w-md leading-7 text-neutral-600">
-            Tell me about your day or session. I reply to every inquiry, usually
-            within 24 hours.
-          </p>
+          <div className="mt-6 max-w-lg space-y-4 text-[15px] leading-7 text-neutral-600">
+            <p>
+              Based in Lubbock, Texas, and traveling worldwide, we’d love to
+              connect and hear more about your vision! Please fill out the
+              inquiry form below, and we’ll be in touch with our pricing and
+              information within 24–48 hours. If you don’t see an email from
+              us, please check your spam folder.
+            </p>
+            <p>
+              The next step is to schedule a conversation to discuss your
+              wedding day in more detail, answer your questions, and explore how
+              we can bring your vision to life. We look forward to getting to
+              know you and your story.
+            </p>
+          </div>
 
           <form
             ref={formRef}

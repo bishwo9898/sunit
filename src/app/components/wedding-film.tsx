@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 
 // Silent highlight loop cut from the Adriaana & Isaiah wedding film
-// (letterbox removed, 1280×600). Loaded only when near the viewport.
+// (letterbox removed, 1280×600, bitrate-capped for smooth streaming).
+// Sources are in the server HTML with native autoplay, so the browser starts
+// fetching and playing during page load instead of waiting for JavaScript.
 const VIDEO_DESKTOP = "/video/wedding-film-loop.mp4";
 const VIDEO_MOBILE = "/video/wedding-film-loop-mobile.mp4";
 const POSTER = "/video/wedding-film-loop-poster.jpg";
@@ -21,27 +23,20 @@ export default function WeddingFilm({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    video.muted = true; // belt and braces for iOS autoplay
 
-    // Respect users who ask the OS for reduced motion: keep the still poster.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Respect users who ask the OS for reduced motion: hold the still poster.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!video.src) {
-            video.muted = true; // required for autoplay on iOS
-            video.src = window.matchMedia("(max-width: 767px)").matches
-              ? VIDEO_MOBILE
-              : VIDEO_DESKTOP;
-          }
-          video.play().catch(() => {});
-        } else if (video.src) {
-          video.pause();
-        }
-      },
-      { rootMargin: "200px 0px" },
-    );
-
+    // Keep playing while on screen; pause off screen to save battery/CPU.
+    // Buffering continues while paused, so playback resumes instantly.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
     observer.observe(video);
     return () => observer.disconnect();
   }, []);
@@ -71,7 +66,7 @@ export default function WeddingFilm({
           </h2>
         </div>
 
-        <div className="relative" data-aos="fade-up" data-aos-delay="120">
+        <div className="relative">
           <div className="absolute -inset-x-4 bottom-0 top-10 bg-white/[0.03] blur-3xl" />
           <div className="relative overflow-hidden rounded-lg border border-white/10 bg-black shadow-[0_40px_120px_-55px_rgba(255,255,255,0.35)]">
             <video
@@ -83,11 +78,15 @@ export default function WeddingFilm({
               loop
               playsInline
               autoPlay
-              preload="none"
+              preload="auto"
               disablePictureInPicture
               disableRemotePlayback
               tabIndex={-1}
-            />
+            >
+              {/* Browsers pick the first matching source: phones get the lighter file */}
+              <source media="(max-width: 767px)" src={VIDEO_MOBILE} type="video/mp4" />
+              <source src={VIDEO_DESKTOP} type="video/mp4" />
+            </video>
             {/* Soft vignette + a quiet "rolling" light, no words needed */}
             <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_90px_rgba(0,0,0,0.4)]" />
             <span

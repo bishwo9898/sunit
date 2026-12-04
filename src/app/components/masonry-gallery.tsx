@@ -113,7 +113,8 @@ export default function MasonryGallery({
   useEffect(() => {
     const calc = () => {
       const w = window.innerWidth;
-      if (w < 1024) setCols(3);
+      if (w < 640) setCols(2); // phones: 2-up masonry
+      else if (w < 1024) setCols(3);
       else setCols(4);
     };
     calc();
@@ -221,7 +222,7 @@ export default function MasonryGallery({
                 <button
                   key={img.src + index}
                   onClick={() => setOpen(index)}
-                  className="relative overflow-hidden rounded-md focus:outline-none bg-neutral-50 shadow-sm cursor-zoom-in"
+                  className="relative overflow-hidden rounded-none focus:outline-none bg-neutral-50 shadow-sm cursor-zoom-in"
                   aria-label={`Open image ${img.alt || "Gallery image"}`}
                   data-aos="fade-up"
                   data-aos-delay={Math.min(index * 30, 240)}
@@ -231,7 +232,7 @@ export default function MasonryGallery({
                     alt={img.alt || fallbackAlt(img.category)}
                     width={(img.width || 1600) * 1.5} // increased resolution
                     height={(img.height || 1200) * 1.5}
-                    sizes="100vw"
+                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 34vw, 25vw"
                     placeholder={img.blurDataURL ? "blur" : "empty"}
                     blurDataURL={img.blurDataURL}
                     className="w-full h-auto object-contain" // ensure no cropping
@@ -245,7 +246,7 @@ export default function MasonryGallery({
           {!loaded && (
             <div className="flex-1 flex flex-col gap-3 animate-pulse">
               {Array.from({ length: 10 }).map((_, i) => (
-                <div key={i} className="rounded-lg bg-neutral-100 h-44" />
+                <div key={i} className="bg-neutral-100 h-44" />
               ))}
             </div>
           )}
@@ -281,7 +282,7 @@ export default function MasonryGallery({
                   src={items[open].src}
                   alt={items[open].alt || fallbackAlt(items[open].category)}
                   className={`max-h-[82vh] w-auto max-w-[92vw] object-contain transition duration-500 ease-out ${lightboxVariant === "clean"
-                      ? "shadow-xl shadow-black/10 rounded-lg animate-[fadeScale_.6s_ease]"
+                      ? "shadow-xl shadow-black/10 rounded-none animate-[fadeScale_.6s_ease]"
                       : "animate-[fadeIn_.5s_ease]"
                     }`}
                   draggable={false}
