@@ -11,10 +11,16 @@ html { scroll-behavior: smooth; }
 		--font-display: Georgia, serif;
 	}
 	body { font-family: var(--font-sans); font-feature-settings:"ss01" 1; }
-	h1,h2,h3,h4,h5,h6,.font-display { font-family: var(--font-display); letter-spacing:-0.01em; }
+	/* Headings: Didone capitals with a little air, like "FROM THE VOWS TO A VISION".
+	   In the base layer so a heading can still opt out with normal-case / tracking-*. */
+	h1,h2,h3,h4,h5,h6,.font-display { font-family: var(--font-display); text-transform:uppercase; letter-spacing:0.03em; font-optical-sizing:auto; }
 	h1 { line-height:1.05; }
 	h2 { line-height:1.1; }
 }
+
+/* Regular weight, as in the reference: bold Bodoni turns heavy and muddy.
+   Unlayered on purpose so it wins over per-heading font-bold/semibold. */
+h1,h2,h3,h4,h5,h6,.font-display { font-weight:400; }
 
 /* Utility helpers */
 .heading-gradient { background:linear-gradient(90deg,#fff,#e3e3e3 70%); -webkit-background-clip:text; background-clip:text; color:transparent; }

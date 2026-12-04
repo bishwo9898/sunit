@@ -80,7 +80,7 @@ export default function HomePage() {
       </div>
       {/* <section className="px-6 md:px-10 lg:px-16 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">
             Featured Stories
           </h2>
           <p className="text-neutral-400 max-w-2xl mb-10">
@@ -132,7 +132,7 @@ export default function HomePage() {
         data-aos-delay="150"
       >
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">
             Before & After
           </h2>
           <p className="text-neutral-400 max-w-2xl mb-6">

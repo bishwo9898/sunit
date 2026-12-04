@@ -6,12 +6,12 @@ import { selectHeroImages } from "@/utils/hero-selection";
  * Hero timing constants
  * holdTime  = how long each slide is fully visible (seconds)
  * fadeTime  = cross-fade duration (seconds) — just used to choose image sizes
- * 
+ *
  * Total cycle = slideCount × holdTime
  * Each slide's delay = index × holdTime
  * Each slide's duration = total cycle (so all loops stay in sync)
  */
-const HOLD = 6;   // seconds per slide
+const HOLD = 6; // seconds per slide
 const LIMIT = 5; // max slides for hero
 
 export default async function Hero() {
@@ -43,7 +43,10 @@ export default async function Hero() {
           >
             <Image
               src={s.src}
-              alt={s.alt || "Wedding and portrait photography by Shutter Unit, Lubbock, Texas"}
+              alt={
+                s.alt ||
+                "Wedding and portrait photography by Shutter Unit, Lubbock, Texas"
+              }
               fill
               // Only the first two slides get priority — rest lazy load while first is shown
               priority={i < 2}
@@ -68,8 +71,8 @@ export default async function Hero() {
             <p className="text-neutral-300 tracking-widest uppercase text-xs md:text-sm">
               Lubbock, Texas • West Texas • Available Worldwide
             </p>
-            <h1 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white">
-              Lubbock Wedding &amp; Portrait Photographer
+            <h1 className="mt-4 text-4xl md:text-6xl lg:text-7xl font-bold text-white">
+              Wedding &amp; Portrait Photography
             </h1>
             <p className="mt-4 max-w-2xl text-neutral-300 text-base md:text-lg">
               Honest frames. Editorial polish. Made for people who value story

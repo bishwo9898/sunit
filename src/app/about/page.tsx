@@ -1,21 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { SEO_CONFIG } from "@/config/seo";
-
-const displayFont = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "About Fortunes Efe | Lubbock, Texas Photographer",
@@ -28,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className={`min-h-screen bg-[#fafafa] text-neutral-900 ${bodyFont.variable} ${displayFont.variable}`}>
+    <main className="min-h-screen bg-[#fafafa] text-neutral-900">
       {/* Hero Section */}
       <section className="relative pt-20 pb-16 md:pt-32 md:pb-24 px-6 md:px-10 lg:px-16 overflow-hidden">
         <div className="mx-auto max-w-7xl">

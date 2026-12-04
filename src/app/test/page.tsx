@@ -26,7 +26,7 @@ export default async function CloudinaryTestPage() {
              <div className="bg-blue-100 p-2 rounded-lg text-blue-600">
                <FiCloud className="w-6 h-6" />
              </div>
-             <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-900">
+             <h1 className="font-display text-3xl font-bold text-neutral-900">
                Cloudinary Migration Test
              </h1>
           </div>

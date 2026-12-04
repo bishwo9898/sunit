@@ -62,7 +62,7 @@ export default function WeddingFilm({
       <div className="relative mx-auto grid w-full max-w-[1600px] gap-10 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16 lg:px-16">
         <div className="max-w-xl" data-aos="fade-up">
           <span aria-hidden="true" className="block h-px w-14 bg-white/40" />
-          <h2 className="mt-8 font-display text-4xl font-medium italic leading-[1.08] tracking-tight text-white md:text-6xl">
+          <h2 className="mt-8 font-display text-4xl font-medium italic leading-[1.08] text-white md:text-6xl">
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {line}

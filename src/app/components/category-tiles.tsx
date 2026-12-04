@@ -29,7 +29,7 @@ export default function CategoryTiles() {
       <div className="relative w-full max-w-[2000px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-10 md:mb-14">
           <div className="max-w-xl">
-            <h2 className="font-displaytext-3xl md:text-5xl font-semibold tracking-tight leading-tight">
+            <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">
               Explore Collections
             </h2>
             <p className="mt-4 text-sm md:text-base text-neutral-600 leading-relaxed">
@@ -71,7 +71,7 @@ export default function CategoryTiles() {
               <div className="absolute left-0 right-0 bottom-0 p-6 md:p-8 lg:p-10 flex">
                 <div className="relative z-10 max-w-sm">
                   <div className="inline-block rounded-xl bg-white/6 backdrop-blur-md px-5 py-4 md:px-6 md:py-5 shadow-[0_4px_18px_-6px_rgba(0,0,0,0.35)] ring-1 ring-white/15 group-hover:bg-white/8 transition-colors">
-                    <h3 className="font-display text-white text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+                    <h3 className="font-display text-white text-2xl md:text-3xl font-semibold leading-snug">
                       {t.title}
                     </h3>
                     <p className="mt-1 text-[13px] md:text-sm font-medium tracking-wide text-white/70">

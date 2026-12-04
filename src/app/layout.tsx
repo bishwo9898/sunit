@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
-import { Plus_Jakarta_Sans, Playfair_Display, Raleway } from "next/font/google";
+import { Plus_Jakarta_Sans, Bodoni_Moda, Raleway } from "next/font/google";
 import { SEO_CONFIG, SERVICE_PAGES } from "@/config/seo";
 import { Analytics } from "@vercel/analytics/next";
 
-// Font pairing: Playfair Display for high-impact headings, Plus Jakarta Sans for UI & body
+// Font pairing: Bodoni Moda (Didone) for headings, Plus Jakarta Sans for UI & body
 const bodyFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -19,11 +19,12 @@ const navFont = Raleway({
   display: "swap",
   weight: ["400", "500"],
 });
-const displayFont = Playfair_Display({
+const displayFont = Bodoni_Moda({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  axes: ["opsz"], // optical sizing keeps hairlines crisp at every size
 });
 
 const siteName = SEO_CONFIG.businessName;

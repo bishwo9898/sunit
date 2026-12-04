@@ -101,7 +101,7 @@ export default function LocalServicePage({
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
               {content.eyebrow}
             </p>
-            <h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
+            <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.08] md:text-6xl">
               {content.title}
             </h1>
             <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-neutral-600 md:text-lg">

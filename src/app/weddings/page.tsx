@@ -101,7 +101,7 @@ export default async function WeddingsPage() {
               <p className="text-neutral-300 tracking-widest uppercase text-[11px] md:text-xs">
                 Wedding Collections
               </p>
-              <h1 className="mt-4 font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white">
+              <h1 className="mt-4 font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white">
                 Intentional Storytelling for Modern Celebrations
               </h1>
               <p className="mt-5 max-w-2xl text-neutral-300 text-sm md:text-lg leading-relaxed">
@@ -177,7 +177,7 @@ export default async function WeddingsPage() {
               },
             ].map((p) => (
               <div key={p.title} className="group relative">
-                <h3 className="font-display text-xl md:text-2xl font-semibold tracking-tight mb-3">
+                <h3 className="font-display text-xl md:text-2xl font-semibold mb-3">
                   {p.title}
                 </h3>
                 <p className="text-sm md:text-base text-neutral-600 leading-relaxed">

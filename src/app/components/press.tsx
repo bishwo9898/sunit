@@ -1,5 +1,4 @@
 import {
-  Bodoni_Moda,
   Caveat,
   Cormorant_Garamond,
   Syne,
@@ -8,12 +7,6 @@ import {
 // Typographic wordmarks (not official logo files), unified in one tone so the
 // row reads as a single calm band. Only list outlets that genuinely featured
 // Shutter Unit's work.
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  preload: false,
-});
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["600"],
@@ -39,7 +32,7 @@ const outlets = [
     name: "Vogue",
     mark: (
       <span
-        className={`${bodoni.className} text-[1.9rem] font-medium uppercase tracking-[0.06em] md:text-[2.15rem]`}
+        className={`font-display text-[1.9rem] font-medium uppercase tracking-[0.06em] md:text-[2.15rem]`}
       >
         Vogue
       </span>
@@ -59,7 +52,7 @@ const outlets = [
     name: "Brides",
     mark: (
       <span
-        className={`${bodoni.className} text-[1.6rem] uppercase tracking-[0.14em] md:text-[1.8rem]`}
+        className={`font-display text-[1.6rem] uppercase tracking-[0.14em] md:text-[1.8rem]`}
       >
         Brides
       </span>

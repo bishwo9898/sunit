@@ -190,7 +190,7 @@ export default function ImageOptimizerPage() {
       <div className="mx-auto max-w-5xl">
         <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-neutral-900">
+            <h1 className="font-display text-3xl md:text-5xl font-bold text-neutral-900">
               Bulk Optimizer
             </h1>
             <p className="mt-3 text-neutral-500 max-w-xl">

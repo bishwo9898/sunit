@@ -5,7 +5,7 @@ export default function CTABlock() {
     <section id="book" className="px-6 md:px-10 lg:px-16 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] p-8 md:p-12">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">
             Ready to make something beautiful?
           </h2>
           <p className="mt-3 text-neutral-300 max-w-2xl">

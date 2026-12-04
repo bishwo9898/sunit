@@ -20,7 +20,7 @@ export default function Testimonials() {
   return (
     <section className="px-6 md:px-10 lg:px-16 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-10">
+        <h2 className="text-3xl md:text-5xl font-bold mb-10">
           Kind Words
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">

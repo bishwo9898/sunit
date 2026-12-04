@@ -34,7 +34,7 @@ export default function Process() {
       />
       <div className="relative px-6 md:px-10 lg:px-16 mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
             The Process
           </h2>
           <p className="mt-5 text-neutral-600 text-base md:text-lg leading-relaxed">
@@ -62,7 +62,7 @@ export default function Process() {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-neutral-900 tracking-tight">
+                  <h3 className="text-xl font-semibold text-neutral-900">
                     {s.title}
                   </h3>
                   <p className="mt-3 text-neutral-600 leading-relaxed text-sm md:text-[15px]">

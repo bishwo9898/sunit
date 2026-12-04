@@ -203,7 +203,7 @@ export default function MasonryGallery({
         {(heading || description) && (
           <header className="mb-10 md:mb-14 max-w-3xl">
             {heading && (
-              <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight leading-tight">
+              <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">
                 {heading}
               </h2>
             )}

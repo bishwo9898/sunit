@@ -77,7 +77,7 @@ export default async function Services() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 mb-16">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-black leading-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-black leading-tight">
               Services
             </h2>
             <p className="mt-5 text-neutral-300 text-base md:text-lg leading-relaxed">
@@ -126,7 +126,7 @@ export default async function Services() {
                       <Icon className="text-white text-lg" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-white tracking-tight">
+                      <h3 className="text-lg font-semibold text-white">
                         {title}
                       </h3>
                       <p className="mt-2 text-white/85 text-xs md:text-[13px] leading-relaxed max-w-xs">

@@ -56,7 +56,7 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:py-4">
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] md:text-5xl">
             Let’s build something timeless.
           </h1>
           <p className="mt-5 max-w-md leading-7 text-neutral-600">
