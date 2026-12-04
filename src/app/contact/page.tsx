@@ -100,7 +100,7 @@ export default function ContactPage() {
                   className={inputClass}
                 />
               </Field>
-              <Field id="service_type" label="Session">
+              <Field id="service_type" label="Type of inquiry">
                 <select
                   id="service_type"
                   name="service_type"
@@ -114,7 +114,7 @@ export default function ContactPage() {
                   ))}
                 </select>
               </Field>
-              <Field id="event_date" label="Date">
+              <Field id="event_date" label="Event date">
                 <input
                   id="event_date"
                   type="date"
@@ -122,12 +122,52 @@ export default function ContactPage() {
                   className={inputClass}
                 />
               </Field>
-              <Field id="location" label="Location">
+              <Field id="videography_interest" label="Interested in videography?">
+                <select
+                  id="videography_interest"
+                  name="videography_interest"
+                  defaultValue=""
+                  className={inputClass}
+                >
+                  <option value="">Select</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                  <option value="Maybe, tell me more">Maybe, tell me more</option>
+                </select>
+              </Field>
+              <Field id="wedding_venue" label="Wedding venue">
+                <input
+                  id="wedding_venue"
+                  type="text"
+                  name="wedding_venue"
+                  className={inputClass}
+                />
+              </Field>
+              <Field id="location" label="City and state">
                 <input
                   id="location"
                   type="text"
                   name="location"
-                  placeholder="City or venue"
+                  placeholder="Lubbock, TX"
+                  autoComplete="address-level2"
+                  className={inputClass}
+                />
+              </Field>
+              <Field id="planner_company" label="Wedding planner company">
+                <input
+                  id="planner_company"
+                  type="text"
+                  name="planner_company"
+                  autoComplete="organization"
+                  className={inputClass}
+                />
+              </Field>
+              <Field id="social_handle" label="Social media handle">
+                <input
+                  id="social_handle"
+                  type="text"
+                  name="social_handle"
+                  placeholder="@yourhandle"
                   className={inputClass}
                 />
               </Field>

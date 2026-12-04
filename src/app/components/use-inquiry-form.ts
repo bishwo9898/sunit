@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 // Single EmailJS pipeline shared by every inquiry form on the site.
-// Forms must use the field names the EmailJS template expects:
+// Core fields the EmailJS template already renders:
 // user_name, user_email, user_phone, service_type, event_date, location, message.
 const SERVICE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_c00qc38";
@@ -25,6 +25,35 @@ export const SERVICE_OPTIONS = [
   "Other",
 ];
 
+// Extra fields that the EmailJS template may not reference yet. Every field is
+// sent as its own template variable, and any filled-in extras are also appended
+// to `message`, so they always reach the inbox even before the template is
+// updated in the EmailJS dashboard.
+const EXTRA_FIELDS: Array<{ name: string; label: string }> = [
+  { name: "wedding_venue", label: "Wedding venue" },
+  { name: "planner_company", label: "Wedding planner company" },
+  { name: "social_handle", label: "Social media handle" },
+  { name: "videography_interest", label: "Interested in videography" },
+];
+
+function buildParams(form: HTMLFormElement) {
+  const params: Record<string, string> = {};
+  new FormData(form).forEach((value, key) => {
+    params[key] = typeof value === "string" ? value.trim() : "";
+  });
+
+  const extras = EXTRA_FIELDS.filter(({ name }) => params[name]).map(
+    ({ name, label }) => `${label}: ${params[name]}`,
+  );
+  if (extras.length) {
+    const details = `— Additional details —\n${extras.join("\n")}`;
+    params.message = params.message
+      ? `${params.message}\n\n${details}`
+      : details;
+  }
+  return params;
+}
+
 export type InquiryStatus = "idle" | "sending" | "sent" | "error";
 
 export function useInquiryForm() {
@@ -38,7 +67,12 @@ export function useInquiryForm() {
     setStatus("sending");
     setErrorMsg("");
     try {
-      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY);
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        buildParams(formRef.current),
+        PUBLIC_KEY,
+      );
       setStatus("sent");
       formRef.current.reset();
     } catch (err: unknown) {
