@@ -50,7 +50,7 @@ export const SEO_CONFIG = {
   },
 
   // Contact Information
-  email: "shutterunit@gmail.com",
+  email: "shutterunitofficial@gmail.com",
   phone: "", // Add phone if available
 
   // Keywords by Page/Category

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display, Raleway } from "next/font/google";
 import { SEO_CONFIG, SERVICE_PAGES } from "@/config/seo";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -11,6 +11,13 @@ const bodyFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+});
+// Raleway: clean, widely tracked uppercase for navigation
+const navFont = Raleway({
+  subsets: ["latin"],
+  variable: "--font-nav",
+  display: "swap",
+  weight: ["400", "500"],
 });
 const displayFont = Playfair_Display({
   subsets: ["latin"],
@@ -188,7 +195,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable} ${navFont.variable}`}>
       <head>
         <meta name="theme-color" content="#ffffff" />
         <script

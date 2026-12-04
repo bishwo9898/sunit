@@ -1,27 +1,7 @@
 "use client";
-import { useState, useRef } from "react";
 import Image from "next/image";
-import emailjs from "@emailjs/browser";
 import { SEO_CONFIG } from "@/config/seo";
-
-const SERVICE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_c00qc38";
-const TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_9wywbu6";
-const PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "3NscLatFm5Wsdzb6m";
-
-const SERVICE_OPTIONS = [
-  "Wedding",
-  "Elopement / Courthouse",
-  "Engagement",
-  "Graduation",
-  "Portraits",
-  "Headshots / Branding",
-  "Family / Couples",
-  "Concert / Event",
-  "Other",
-];
+import { SERVICE_OPTIONS, useInquiryForm } from "../components/use-inquiry-form";
 
 // Underline-only inputs: quiet at rest, clear focus state for keyboard users.
 const inputClass =
@@ -57,34 +37,7 @@ function Field({
 }
 
 export default function ContactPage() {
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
-  const [errorMsg, setErrorMsg] = useState<string>("");
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formRef.current || status === "sending") return;
-    setStatus("sending");
-    setErrorMsg("");
-    try {
-      await emailjs.sendForm(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        formRef.current,
-        PUBLIC_KEY,
-      );
-      setStatus("sent");
-      formRef.current.reset();
-    } catch (err: unknown) {
-      setStatus("error");
-      setErrorMsg(
-        (err as { text?: string })?.text ||
-          "Something went wrong. Please try again.",
-      );
-    }
-  };
+  const { formRef, status, errorMsg, onSubmit } = useInquiryForm();
 
   return (
     <div className="bg-white text-neutral-900">

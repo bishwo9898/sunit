@@ -53,7 +53,7 @@ const Navbar = () => {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <nav className="relative z-30 w-full px-4 sm:px-8 md:px-12 lg:px-24 py-6 md:py-8 bg-transparent shadow-sm flex items-center font-serif">
+    <nav className="relative z-30 w-full px-4 sm:px-8 md:px-12 lg:px-24 py-6 md:py-8 bg-transparent shadow-sm flex items-center [font-family:var(--font-nav)]">
       {/* Logo */}
       <div
         className="flex-shrink-0 flex items-center h-16"
@@ -98,13 +98,13 @@ const Navbar = () => {
           <Link
             key={idx}
             href={link.to}
-            className={`group relative !text-[#111111eb] text-sm uppercase tracking-widest transition duration-300 ease-in-out hover:!text-[#000000] no-underline ${
-              isActive(link.to) ? "!text-[#00000021]" : ""
+            className={`group relative text-[13px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ease-out hover:!text-black no-underline ${
+              isActive(link.to) ? "!text-black" : "!text-neutral-700"
             }`}
           >
-            <span className="block pb-1">{link.name}</span>
+            <span className="block pb-1.5">{link.name}</span>
             <span
-              className={`absolute left-0 bottom-0 h-[2px] bg-[#111111] transition-all duration-300 ease-in-out ${
+              className={`absolute left-0 bottom-0 h-[1.5px] bg-black transition-all duration-300 ease-out ${
                 isActive(link.to) ? "w-full" : "w-0 group-hover:w-full"
               }`}
             ></span>
@@ -154,7 +154,7 @@ const Navbar = () => {
       {(menuOpen || animateMenu) && (
         <div
           ref={menuRef}
-          className={`fixed top-0 left-0 w-full bg-white shadow-md flex flex-col items-start px-10 py-6 space-y-6 font-serif md:hidden z-50 border-b border-gray-200
+          className={`fixed top-0 left-0 w-full bg-white shadow-md flex flex-col items-start px-10 py-6 space-y-6 [font-family:var(--font-nav)] md:hidden z-50 border-b border-gray-200
             transform origin-top transition-all duration-300
             ${
               menuOpen
@@ -176,13 +176,13 @@ const Navbar = () => {
               key={idx}
               href={link.to}
               onClick={() => setMenuOpen(false)}
-              className={`group relative !text-[#111111e7] text-sm uppercase tracking-widest transition duration-300 ease-in-out hover:!text-[#000000] no-underline ${
-                isActive(link.to) ? "!text-[#000000]" : ""
+              className={`group relative text-[13px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ease-out hover:!text-black no-underline ${
+                isActive(link.to) ? "!text-black" : "!text-neutral-700"
               }`}
             >
-              <span className="block pb-1">{link.name}</span>
+              <span className="block pb-1.5">{link.name}</span>
               <span
-                className={`absolute left-0 bottom-0 h-[2px] bg-[#111111d3] transition-all duration-300 ease-in-out ${
+                className={`absolute left-0 bottom-0 h-[1.5px] bg-black transition-all duration-300 ease-out ${
                   isActive(link.to) ? "w-full" : "w-0 group-hover:w-full"
                 }`}
               ></span>

@@ -190,12 +190,7 @@ export default async function WeddingsPage() {
         </div>
       </section>
 
-      <WeddingFilm
-        eyebrow="Featured wedding film"
-        title="Adriaana & Isaiah in motion"
-        description="Before the full gallery opens, sit inside one finished story: the pace of the day, the held glances, and the little movements that make the still images feel even more alive."
-        align="center"
-      />
+      <WeddingFilm title={"Adriaana & Isaiah,\nin motion."} />
 
       {/* Wedding Gallery */}
       <div id="wedding-gallery">
